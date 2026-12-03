@@ -6,6 +6,10 @@ Plain HTML, CSS and JavaScript (ES modules): no backend, build step or install.
 
 > **Important:** for now, jobs are saved in the browser (localStorage) **on this one device only**. They are not shared between phone and computer and are lost if the browser data is cleared. The next step below (Supabase) fixes that.
 
+## Example customers
+
+The first time the app is opened on a device, it loads 9 example customers (spread over Neu, Heute and Morgen, dated from that day). After that they are normal jobs: you can finish, cancel or reschedule them, and they are never reloaded or reset. To edit the examples, see `sampleJobs()` at the end of `js/data.js`.
+
 ## Run locally
 
 The app uses ES modules. **Chrome blocks modules on `file://` pages**, so double-clicking `index.html` shows an empty page. Start a small local server instead:

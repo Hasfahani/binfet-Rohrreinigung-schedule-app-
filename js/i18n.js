@@ -278,3 +278,32 @@ const SOURCES_EN = { Website: 'Website', Telefon: 'Phone', WhatsApp: 'WhatsApp' 
 
 export const serviceLabel = (s) => (lang === 'en' ? SERVICES_EN[s] || s : s);
 export const sourceLabel = (s) => (lang === 'en' ? SOURCES_EN[s] || s : s);
+
+/* ---------- Example customer texts ----------
+   Texts customers type are shown as typed. Only the built-in example
+   texts have an English version, so the English view reads naturally. */
+
+const SAMPLE_TEXT_EN = {
+  'Toilette verstopft, Wasser läuft kaum noch ab. Pümpel hat nicht geholfen.':
+    'Toilet blocked, water barely drains. The plunger did not help.',
+  'Durchlauferhitzer im Bad gibt kein warmes Wasser mehr. Sicherung ist drin.':
+    'Water heater in the bathroom no longer gives hot water. The fuse is fine.',
+  'Jährliche Wartung der Gastherme. Gern vormittags, sie ist ab 9 Uhr zu Hause.':
+    'Annual service of the gas boiler. Mornings preferred, she is home from 9 am.',
+  'Wasser tropft unter der Spüle, Siphon vermutlich undicht.':
+    'Water dripping under the sink, the trap is probably leaking.',
+  'Siphon und Dichtung getauscht. 1 Std. Arbeitszeit + Material.':
+    'Replaced trap and seal. 1 h labour + parts.',
+  'Heizung bleibt kalt, obwohl Thermostat auf 5 steht. Druck an der Therme nur 0,5 bar.':
+    'Heating stays cold although the thermostat is on 5. Boiler pressure only 0.5 bar.',
+  'Feuchter Fleck an der Kellerdecke, Wasser tropft aus einer Leitung. Haupthahn ist zu.':
+    'Damp patch on the cellar ceiling, water dripping from a pipe. Main valve is closed.',
+  'Spülkasten läuft ständig nach, nachts hört man das Wasser rauschen.':
+    'Cistern keeps running, you can hear the water at night.',
+  'Boiler macht laute Knackgeräusche, Wasser wird nur noch lauwarm.':
+    'Boiler makes loud cracking noises, water only gets lukewarm.',
+  'Wasserhahn in der Küche tropft, Dichtung vermutlich defekt.':
+    'Kitchen tap is dripping, the seal is probably worn.',
+};
+
+export const sampleText = (s) => (lang === 'en' ? SAMPLE_TEXT_EN[s] || s : s);

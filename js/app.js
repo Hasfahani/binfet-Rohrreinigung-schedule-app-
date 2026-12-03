@@ -1,6 +1,6 @@
 import { business } from './business.js';
 import { listJobs, addJob, updateJob } from './data.js';
-import { t, getLang, setLang, serviceLabel, sourceLabel } from './i18n.js';
+import { t, getLang, setLang, serviceLabel, sourceLabel, sampleText } from './i18n.js';
 import {
   escapeHtml as e, todayKey, tomorrowKey, addDaysKey, nowTime,
   formatDateLong, formatDateFull, dayLabel, timeAgo,
@@ -186,7 +186,7 @@ function renderCard(job) {
           </span>
           <span class="card-name">${e(job.name)}</span>
           <span class="card-area">${e(job.area || business.city)}</span>
-          <span class="card-problem">${e(job.problem)}</span>
+          <span class="card-problem">${e(sampleText(job.problem))}</span>
           ${flags.length ? `<span class="card-flags">${flags.join('')}</span>` : ''}
         </span>
       </button>
@@ -360,7 +360,7 @@ function infoRows(job) {
   }
   rows.push([t('iAddress'), fullAddress(job)]);
   rows.push([t('iPhone'), job.phone || '–']);
-  rows.push([t('iProblem'), job.problem || '–']);
+  rows.push([t('iProblem'), sampleText(job.problem) || '–']);
   rows.push([t('iReceived'), `${sourceLabel(job.source)} · ${timeAgo(job.createdAt)}`]);
   return `<dl class="info">${rows.map(([k, v]) => `<div class="info-row"><dt>${e(k)}</dt><dd>${e(v)}</dd></div>`).join('')}</dl>`;
 }
@@ -369,7 +369,7 @@ function notesField(job) {
   return `
     <label class="field notes">
       <span class="field-label">${e(t('notes'))} <span class="save-state" id="saveState" aria-live="polite"></span></span>
-      <textarea class="input" id="notes" rows="3" placeholder="${e(t('notesPh'))}">${e(job.notes)}</textarea>
+      <textarea class="input" id="notes" rows="3" placeholder="${e(t('notesPh'))}">${e(sampleText(job.notes))}</textarea>
     </label>`;
 }
 
@@ -492,7 +492,7 @@ function restoreFocus(selector) {
 
 const saveNotes = debounce(async (id, value) => {
   const job = findJob(id);
-  if (!job || job.notes === value) {
+  if (!job || sampleText(job.notes) === value) {
     setSaveState('');
     return;
   }
