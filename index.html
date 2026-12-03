@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0a62c2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#13314f" media="(prefers-color-scheme: dark)">
+  <meta name="robots" content="noindex">
+  <title>Terminplaner – Demo</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M12 2.7c-3.2 4-6.5 7.8-6.5 11.4a6.5 6.5 0 0 0 13 0c0-3.6-3.3-7.4-6.5-11.4z%22 fill=%22%230a62c2%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/app.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar" id="topbar">
+      <div class="topbar-text">
+        <h1 class="biz-name" id="bizName">Terminplaner</h1>
+        <p class="today" id="todayLabel"></p>
+      </div>
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2.7c-3.2 4-6.5 7.8-6.5 11.4a6.5 6.5 0 0 0 13 0c0-3.6-3.3-7.4-6.5-11.4z" fill="currentColor"/></svg>
+      </div>
+    </header>
+
+    <div class="demobar" id="demobar">
+      <span>Demo mit Beispieldaten</span>
+      <button type="button" class="demobar-btn" id="resetBtn">zurücksetzen</button>
+    </div>
+
+    <main class="main" id="main" tabindex="-1">
+      <noscript><p class="empty">Bitte JavaScript aktivieren.</p></noscript>
+    </main>
+
+    <nav class="tabbar" id="tabbar" aria-label="Ansicht">
+      <button type="button" class="tab" data-tab="neu">
+        <span class="tab-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16v12H5.2L4 17.2V4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span class="badge" id="newBadge" hidden>0</span>
+        </span>
+        <span class="tab-label">Neu</span>
+      </button>
+      <button type="button" class="tab" data-tab="heute">
+        <span class="tab-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="15" r="2" fill="currentColor"/></svg>
+        </span>
+        <span class="tab-label">Heute</span>
+      </button>
+      <button type="button" class="tab" data-tab="morgen">
+        <span class="tab-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4M10 15h5m-2-2 2 2-2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+        </span>
+        <span class="tab-label">Morgen</span>
+      </button>
+      <button type="button" class="tab" data-tab="auftrag">
+        <span class="tab-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        <span class="tab-label">+ Auftrag</span>
+      </button>
+    </nav>
+
+    <div class="backdrop" id="backdrop" hidden></div>
+    <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden></section>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+</body>
+</html>
