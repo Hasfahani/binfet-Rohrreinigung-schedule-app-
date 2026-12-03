@@ -1,4 +1,4 @@
-// Business configuration. Change these values to adapt the demo to a real business.
+// Business settings: name, area, services, time slots and WhatsApp texts.
 
 function buildTimeSlots(start = '08:00', end = '17:00', stepMinutes = 30) {
   const toMin = (t) => {
@@ -13,7 +13,7 @@ function buildTimeSlots(start = '08:00', end = '17:00', stepMinutes = 30) {
 }
 
 export const business = {
-  name: 'Sanitär Krüger',
+  name: 'Binfet Rohrreinigung',
   city: 'Köln',
   phone: '0221 9876543',
 
@@ -22,6 +22,7 @@ export const business = {
     'Deutz', 'Kalk', 'Mülheim', 'Rodenkirchen', 'Bayenthal', 'Porz',
   ],
 
+  // Stored in German; English labels come from js/i18n.js
   services: [
     'Rohrbruch',
     'Verstopfung',
@@ -35,23 +36,44 @@ export const business = {
   // 08:00 to 17:00 every 30 minutes
   timeSlots: buildTimeSlots('08:00', '17:00', 30),
 
+  // WhatsApp texts. The language follows the app language.
   // Placeholders: {name} {date} {time} {address} {service} {business}
   templates: {
-    confirmation:
-      'Guten Tag {name},\n\n' +
-      'vielen Dank für Ihre Anfrage. Hiermit bestätigen wir Ihren Termin:\n\n' +
-      '📅 {date}, {time} Uhr\n' +
-      '📍 {address}\n' +
-      '🔧 {service}\n\n' +
-      'Falls etwas dazwischenkommt, geben Sie uns bitte kurz Bescheid.\n\n' +
-      'Viele Grüße\n{business}',
-    reminder:
-      'Guten Tag {name},\n\n' +
-      'kurze Erinnerung an Ihren Termin morgen:\n\n' +
-      '📅 {date}, {time} Uhr\n' +
-      '📍 {address}\n' +
-      '🔧 {service}\n\n' +
-      'Passt der Termin noch? Eine kurze Antwort genügt.\n\n' +
-      'Viele Grüße\n{business}',
+    de: {
+      confirmation:
+        'Guten Tag {name},\n\n' +
+        'vielen Dank für Ihre Anfrage. Hiermit bestätigen wir Ihren Termin:\n\n' +
+        '📅 {date}, {time} Uhr\n' +
+        '📍 {address}\n' +
+        '🔧 {service}\n\n' +
+        'Falls etwas dazwischenkommt, geben Sie uns bitte kurz Bescheid.\n\n' +
+        'Viele Grüße\n{business}',
+      reminder:
+        'Guten Tag {name},\n\n' +
+        'kurze Erinnerung an Ihren Termin morgen:\n\n' +
+        '📅 {date}, {time} Uhr\n' +
+        '📍 {address}\n' +
+        '🔧 {service}\n\n' +
+        'Passt der Termin noch? Eine kurze Antwort genügt.\n\n' +
+        'Viele Grüße\n{business}',
+    },
+    en: {
+      confirmation:
+        'Hello {name},\n\n' +
+        'thank you for your enquiry. We are happy to confirm your appointment:\n\n' +
+        '📅 {date}, {time}\n' +
+        '📍 {address}\n' +
+        '🔧 {service}\n\n' +
+        'If anything changes, please let us know.\n\n' +
+        'Kind regards\n{business}',
+      reminder:
+        'Hello {name},\n\n' +
+        'a quick reminder of your appointment tomorrow:\n\n' +
+        '📅 {date}, {time}\n' +
+        '📍 {address}\n' +
+        '🔧 {service}\n\n' +
+        'Does the time still suit you? A short reply is enough.\n\n' +
+        'Kind regards\n{business}',
+    },
   },
 };

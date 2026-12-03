@@ -1,5 +1,7 @@
 // Small helpers: escaping, local dates, templates, links.
 
+import { t, locale } from './i18n.js';
+
 export const pad = (n) => String(n).padStart(2, '0');
 
 /* ---------- HTML ---------- */
@@ -34,28 +36,26 @@ export function nowTime() {
   return `${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
 
-const fmtLong = new Intl.DateTimeFormat('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
-const fmtFull = new Intl.DateTimeFormat('de-DE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-const fmtShort = new Intl.DateTimeFormat('de-DE', { weekday: 'short', day: 'numeric', month: 'short' });
+const fmt = (opts) => new Intl.DateTimeFormat(locale(), opts);
 
-export const formatDateLong = (key) => fmtLong.format(parseDateKey(key));
-export const formatDateFull = (key) => fmtFull.format(parseDateKey(key));
-export const formatDateShort = (key) => fmtShort.format(parseDateKey(key));
+export const formatDateLong = (key) => fmt({ weekday: 'long', day: 'numeric', month: 'long' }).format(parseDateKey(key));
+export const formatDateFull = (key) => fmt({ weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(parseDateKey(key));
+export const formatDateShort = (key) => fmt({ weekday: 'short', day: 'numeric', month: 'short' }).format(parseDateKey(key));
 
 export function dayLabel(key) {
-  if (key === todayKey()) return 'Heute';
-  if (key === tomorrowKey()) return 'Morgen';
+  if (key === todayKey()) return t('today');
+  if (key === tomorrowKey()) return t('tomorrow');
   return formatDateShort(key);
 }
 
 export function timeAgo(isoString) {
   const then = new Date(isoString);
   const mins = Math.round((Date.now() - then.getTime()) / 60000);
-  if (mins < 1) return 'gerade eben';
-  if (mins < 60) return `vor ${mins} Min.`;
+  if (mins < 1) return t('justNow');
+  if (mins < 60) return t('minAgo', { n: mins });
   const hours = Math.round(mins / 60);
-  if (hours < 24 && toDateKey(then) === todayKey()) return `vor ${hours} Std.`;
-  if (toDateKey(then) === addDaysKey(todayKey(), -1)) return `gestern, ${pad(then.getHours())}:${pad(then.getMinutes())}`;
+  if (hours < 24 && toDateKey(then) === todayKey()) return t('hoursAgo', { n: hours });
+  if (toDateKey(then) === addDaysKey(todayKey(), -1)) return t('yesterdayAt', { time: `${pad(then.getHours())}:${pad(then.getMinutes())}` });
   return formatDateShort(toDateKey(then));
 }
 
