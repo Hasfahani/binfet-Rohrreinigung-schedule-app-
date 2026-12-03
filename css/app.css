@@ -1,13 +1,13 @@
 /* ============ Theme ============ */
 :root {
-  --frame-bg: #dfe5ec;
-  --bg: #f2f5f8;
+  --frame-bg: #e9eef4;
+  --bg: #f6f8fb;
   --surface: #ffffff;
   --surface-2: #eef2f6;
   --text: #13202d;
   --muted: #5a6777;
   --line: #d9e0e8;
-  --primary: #0a62c2;
+  --primary: #0f4c81;
   --primary-ink: #ffffff;
   --primary-soft: #e3effc;
   --ok: #157a3a;
@@ -19,7 +19,7 @@
   --accent: #fdba74;
   --accent-ink: #431407;
   --focus: #f59e0b;
-  --bar-bg: #0a62c2;
+  --bar-bg: #0f4c81;
   --bar-ink: #ffffff;
   --shadow: 0 1px 2px rgba(16, 30, 45, .06), 0 2px 8px rgba(16, 30, 45, .06);
   --radius: 14px;
@@ -105,10 +105,10 @@ h1, h2, h3, p { margin: 0; }
   }
   .app {
     width: 400px;
-    height: min(860px, calc(100vh - 48px));
-    border-radius: 36px;
+    height: min(820px, calc(100vh - 48px));
+    border-radius: 28px;
     border: 1px solid var(--line);
-    box-shadow: 0 30px 80px rgba(10, 25, 45, .25), 0 0 0 10px #111a24;
+    box-shadow: 0 20px 60px rgba(10, 30, 60, .23);
   }
 }
 
@@ -228,8 +228,8 @@ h1, h2, h3, p { margin: 0; }
 
 .card-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
 .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.card-service { font-size: 13px; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: .03em; }
-.card-name { font-size: 17px; font-weight: 700; }
+.card-service { font-size: 16px; font-weight: 700; }
+.card-name { font-weight: 600; }
 .card-area { font-size: 14px; color: var(--muted); }
 .card-problem {
   font-size: 14px;
@@ -531,3 +531,14 @@ textarea.input { resize: vertical; min-height: 84px; }
   .actions { grid-template-columns: 1fr 1fr; }
   .slots { grid-template-columns: repeat(3, 1fr); }
 }
+
+.sample-bar { display: flex; justify-content: space-between; background: #f2b65c; color: #382407; padding: 0 12px; }
+.sample-bar button { min-height: 44px; padding: 0 6px; border: 0; background: transparent; font-size: 14px; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+.practice { width: 100%; margin-top: 12px; background: transparent; border: 1.5px dashed var(--muted); color: var(--primary); }
+.guide { display: grid; gap: 12px; }
+.guide .section-title { margin-bottom: 0; }
+.guide h3 { font-size: 17px; }
+.guide p { line-height: 1.55; }
+dialog { width: min(360px, calc(100% - 32px)); padding: 20px; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+dialog::backdrop { background: rgba(5, 15, 30, .52); }
+.card-body, .sheet-title, .message { overflow-wrap: anywhere; }

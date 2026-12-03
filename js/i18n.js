@@ -32,6 +32,24 @@ export function setLang(next) {
 
 const STRINGS = {
   de: {
+    guide: 'Anleitung',
+    reset: 'Beispieldaten zurücksetzen',
+    resetHelp: 'Die neun Beispielkunden erhalten wieder Termine für heute und morgen. Eigene Aufträge und Änderungen auf diesem Gerät werden dabei ersetzt.',
+    restore: 'Beispieldaten wiederherstellen',
+    restored: 'Beispieldaten wiederhergestellt.',
+    practice: 'Website-Anfrage ausprobieren',
+    received: 'Neue Website-Anfrage von {name}.',
+    enquiryTitle: 'Eine Anfrage annehmen',
+    enquiryHelp: 'Tippen Sie auf Neu und dann auf „Website-Anfrage ausprobieren“. Nina Peters meldet einen verstopften Duschablauf in Nippes. Öffnen Sie ihre Karte.',
+    bookTitle: 'Einen Termin vereinbaren',
+    bookHelp: 'Wählen Sie Morgen und eine freie Uhrzeit. „Termin bestätigen per WhatsApp“ zeigt die Nachricht. Bei einem echten Auftrag öffnen Sie WhatsApp und senden sie dort. Zum Üben tippen Sie direkt auf „Gesendet ✓“. Der Termin erscheint unter Morgen.',
+    visitTitle: 'Den Einsatz durchführen',
+    visitHelp: 'Öffnen Sie Ninas Termin unter Morgen. Mit Erinnern bereiten Sie eine Nachricht vor. Route öffnet die Adresse in Google Maps, Anrufen wählt die angezeigte Nummer. Notieren Sie die ausgeführte Arbeit und tippen Sie auf Erledigt. Bei Änderungen wählen Sie Verschieben oder Absagen.',
+    manualTitle: 'Einen Anruf eintragen',
+    manualHelp: 'Unter + Auftrag wählen Sie Telefon oder WhatsApp und ergänzen die Kundendaten. Mit „Termin direkt festlegen“ reservieren Sie beim Speichern eine Uhrzeit. Spätere Termine finden Sie unter Morgen nach Datum.',
+    restoreTitle: 'Von vorn anfangen',
+    restoreHelp: '„Beispieldaten zurücksetzen“ stellt die neun Beispielkunden wieder her. Ihre Einträge bleiben sonst in diesem Browser gespeichert, sofern Browserspeicher verfügbar ist.',
+    openNew: 'Neue Anfragen öffnen',
     appTitle: 'Terminplaner',
     docTitle: '{name} – Terminplaner',
     langButton: 'EN',
@@ -145,6 +163,24 @@ const STRINGS = {
   },
 
   en: {
+    guide: 'Guide',
+    reset: 'Reset sample jobs',
+    resetHelp: 'Restore the nine sample customers with appointments for today and tomorrow? This replaces your own jobs and changes on this device.',
+    restore: 'Restore sample jobs',
+    restored: 'Sample jobs restored.',
+    practice: 'Try a website enquiry',
+    received: 'New website enquiry from {name}.',
+    enquiryTitle: 'Pick up an enquiry',
+    enquiryHelp: 'Open New and choose “Try a website enquiry”. Nina Peters reports a blocked shower drain in Nippes. Open her card.',
+    bookTitle: 'Book the visit',
+    bookHelp: 'Choose Tomorrow and a free time. Select the WhatsApp confirmation to preview the message. For a real job, open WhatsApp and send it there. To practise, skip straight to “Sent ✓”. The appointment appears under Tomorrow.',
+    visitTitle: 'Manage the visit',
+    visitHelp: 'Open Nina’s appointment under Tomorrow. Prepare a reminder, open the address in Google Maps or call the displayed number. Add a work note and mark the job as done. You can also reschedule or cancel the appointment.',
+    manualTitle: 'Log a phone call',
+    manualHelp: 'Open + Job, select Phone or WhatsApp and enter the customer details. Choose “Set the appointment now” to book a time. Dates beyond tomorrow appear further down the Tomorrow tab.',
+    restoreTitle: 'Start again',
+    restoreHelp: 'Choose “Reset sample jobs” to restore the nine sample customers. Otherwise, your changes stay in this browser when browser storage is available.',
+    openNew: 'Open new enquiries',
     appTitle: 'Scheduler',
     docTitle: '{name} – Scheduler',
     langButton: 'DE',
@@ -284,6 +320,7 @@ export const sourceLabel = (s) => (lang === 'en' ? SOURCES_EN[s] || s : s);
    texts have an English version, so the English view reads naturally. */
 
 const SAMPLE_TEXT_EN = {
+  'Das Wasser in der Dusche staut sich bis über den Ablauf.': 'Water backs up over the shower drain.',
   'Toilette verstopft, Wasser läuft kaum noch ab. Pümpel hat nicht geholfen.':
     'Toilet blocked, water barely drains. The plunger did not help.',
   'Durchlauferhitzer im Bad gibt kein warmes Wasser mehr. Sicherung ist drin.':

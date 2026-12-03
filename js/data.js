@@ -1,5 +1,5 @@
 // Data layer. The UI only talks to these async functions:
-//   listJobs(), addJob(job), updateJob(id, patch)
+//   listJobs(), addJob(job), updateJob(id, patch), resetDemo()
 // Today they use localStorage (with an in-memory fallback if storage is blocked),
 // so jobs are saved on this device and in this browser only.
 // Later this file can be swapped for a Supabase version with the same functions.
@@ -10,8 +10,10 @@ const STORAGE_KEY = 'binfet:jobs:v1';
 
 // In-memory copy. Used when localStorage is blocked (private mode, strict settings).
 let memory = null;
+let memoryOnly = false;
 
 function readStore() {
+  if (memoryOnly) return memory;
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
@@ -34,13 +36,17 @@ function writeStore(store) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
   } catch {
-    /* storage blocked: memory copy still works until the page is closed */
+    memoryOnly = true;
   }
 }
 
 const clone = (v) => JSON.parse(JSON.stringify(v));
 
 /* ---------- Public API ---------- */
+
+export async function resetDemo() {
+  writeStore({ jobs: sampleJobs() });
+}
 
 export async function listJobs() {
   return clone(readStore().jobs);

@@ -1,5 +1,5 @@
 import { business } from './business.js';
-import { listJobs, addJob, updateJob } from './data.js';
+import { listJobs, addJob, updateJob, resetDemo } from './data.js';
 import { t, getLang, setLang, serviceLabel, sourceLabel, sampleText } from './i18n.js';
 import {
   escapeHtml as e, todayKey, tomorrowKey, addDaysKey, nowTime,
@@ -184,8 +184,7 @@ function renderCard(job) {
             <span class="card-service">${e(serviceLabel(job.service))}</span>
             ${sourceChip(job.source)}
           </span>
-          <span class="card-name">${e(job.name)}</span>
-          <span class="card-area">${e(job.area || business.city)}</span>
+          <span class="card-area"><span class="card-name">${e(job.name)}</span> · ${e(job.area || business.city)}</span>
           <span class="card-problem">${e(sampleText(job.problem))}</span>
           ${flags.length ? `<span class="card-flags">${flags.join('')}</span>` : ''}
         </span>
@@ -217,7 +216,23 @@ function renderNew() {
     <h2 class="section-title">${e(t('newHeading'))} <span class="muted">· ${list.length}</span></h2>
     ${list.length
       ? `<ul class="cards">${list.map(renderCard).join('')}</ul>`
-      : `<p class="empty">${e(t('emptyNew'))}</p>`}`;
+      : `<p class="empty">${e(t('emptyNew'))}</p>`}
+    <button class="btn practice" data-practice>${e(t('practice'))}</button>`;
+}
+
+function renderGuide() {
+  const sections = ['enquiry', 'book', 'visit', 'manual', 'restore'];
+  return `<article class="guide"><h2 class="section-title">${e(t('guide'))}</h2>
+    ${sections.map(key => `<section class="block"><h3>${e(t(key + 'Title'))}</h3>
+      <p>${e(t(key + 'Help'))}</p></section>`).join('')}
+    <button class="btn btn-primary" data-goto="neu">${e(t('openNew'))}</button></article>`;
+}
+
+function laterJobs() {
+  const dates = [...new Set(state.jobs.filter(j => j.date > tomorrowKey() &&
+    (j.status === 'geplant' || j.status === 'erledigt')).map(j => j.date))].sort();
+  return dates.map(date => `<h2 class="section-title">${e(formatDateFull(date))}</h2>
+    <ul class="cards">${jobsOn(date).map(renderCard).join('')}</ul>`).join('');
 }
 
 function renderForm() {
@@ -284,7 +299,8 @@ function renderMain({ keepForm = false } = {}) {
   let html = '';
   if (state.tab === 'neu') html = renderNew();
   else if (state.tab === 'heute') html = renderDay(todayKey(), t('today'), t('emptyToday'));
-  else if (state.tab === 'morgen') html = renderDay(tomorrowKey(), t('tomorrow'), t('emptyTomorrow'));
+  else if (state.tab === 'morgen') html = renderDay(tomorrowKey(), t('tomorrow'), t('emptyTomorrow')) + laterJobs();
+  else if (state.tab === 'guide') html = renderGuide();
   else html = renderForm();
   els.main.innerHTML = html;
 }
@@ -329,7 +345,7 @@ function openSheet(id, mode = 'view', returnFocus = document.activeElement) {
   state.sheet = { id, mode, pick: defaultPick(), returnFocus };
   els.backdrop.hidden = false;
   els.sheet.hidden = false;
-  for (const el of [els.topbar, els.main, els.tabbar]) el.inert = true;
+  for (const el of [els.topbar, $('#tools'), els.main, els.tabbar]) el.inert = true;
   renderSheet();
   requestAnimationFrame(() => {
     els.sheet.classList.add('open');
@@ -345,7 +361,7 @@ function closeSheet() {
   state.sheet = null;
   els.sheet.classList.remove('open');
   els.backdrop.classList.remove('open');
-  for (const el of [els.topbar, els.main, els.tabbar]) el.inert = false;
+  for (const el of [els.topbar, $('#tools'), els.main, els.tabbar]) el.inert = false;
   els.sheet.hidden = true;
   els.backdrop.hidden = true;
   els.sheet.innerHTML = '';
@@ -544,8 +560,7 @@ async function sheetAction(act) {
       });
       state.highlightId = job.id;
       closeSheet();
-      if (date === todayKey()) state.tab = 'heute';
-      else if (date === tomorrowKey()) state.tab = 'morgen';
+      state.tab = date === todayKey() ? 'heute' : 'morgen';
       await refresh();
       toast(t(moved ? 'tMoved' : 'tSaved', { when: when(date, time) }));
       focusCard(job.id);
@@ -697,8 +712,29 @@ els.tabbar.addEventListener('click', (ev) => {
   if (btn) setTab(btn.dataset.tab);
 });
 
+$('#guideBtn').onclick = () => { setTab('guide'); els.main.focus(); };
+const resetDialog = $('#resetDialog');
+$('#resetBtn').onclick = () => resetDialog.showModal();
+$('#restore').onclick = async () => {
+  await resetDemo();
+  resetDialog.close();
+  state.form = null;
+  setTab('heute');
+  await refresh();
+  toast(t('restored'));
+};
+
 els.main.addEventListener('click', async (ev) => {
   const target = ev.target;
+  if (target.closest('[data-practice]')) {
+    const job = await addJob({ source: 'Website', name: 'Nina Peters', phone: '0221 5550184',
+      address: 'Merheimer Straße 82', area: 'Nippes', service: 'Verstopfung',
+      problem: 'Das Wasser in der Dusche staut sich bis über den Ablauf.' });
+    await refresh();
+    focusCard(job.id);
+    toast(t('received', { name: job.name }));
+    return;
+  }
   const open = target.closest('[data-open]');
   if (open) return openSheet(open.dataset.open, 'view', open);
   if (target.closest('[data-goto]')) return setTab(target.closest('[data-goto]').dataset.goto);
